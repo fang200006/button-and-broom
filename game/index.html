@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button &amp; Broom — Curling</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1726; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  /* Three stacked layers, one logical rink: painted sheet, WebGL
+     stones, then particles and UI. The browser composites them, so
+     the 3D stones cost no readback. */
+  #wrap canvas {
+    grid-area: 1 / 1;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+  }
+  #ui { touch-action: none; cursor: crosshair; }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <canvas id="gl-stones" width="1280" height="720" aria-hidden="true"></canvas>
+  <canvas id="ui" width="1280" height="720"
+    aria-label="Button and Broom curling game in perspective. Drag back and release to throw, wiggle the mouse to sweep, V changes camera."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
